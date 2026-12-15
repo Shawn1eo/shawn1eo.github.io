@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xiangting Liu 刘相廷 — Operations Research at Tsinghua University</title>
+<meta name="description" content="Xiangting Liu, Ph.D. student in Management Science and Engineering, Tsinghua University. Research papers on contextual stochastic optimization, hidden confounding and privacy. 清华大学刘相廷个人学术主页。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Xiangting Liu 刘相廷 | Tsinghua University">
+<meta property="og:description" content="Operations research, working papers, and curriculum vitae. 运筹优化、工作论文与个人简历。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shawn1eo.github.io/">
+<link rel="canonical" href="https://shawn1eo.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://shawn1eo.github.io/?lang=zh">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
+<script src="site.js" defer></script>
+<noscript><style>.filters,.lang,.interactive,.copy,.copyref{display:none!important}</style></noscript>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="pdf" viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM11 2v5h5M7 11h6M7 14h4"/></symbol>
+<symbol id="mail" viewBox="0 0 20 20"><path d="M1.5 4h17v12h-17zM2 5l8 6 8-6"/></symbol>
+<symbol id="call" viewBox="0 0 20 20"><path d="m3 2 4 .8.6 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 .6.8 4q-1.8 2.8-7 .1Q3 13 2 5.5q-.3-2 .99-3.5z"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></symbol>
+<symbol id="link" viewBox="0 0 20 20"><path d="m8 6 3-3a4.2 4.2 0 0 1 6 6l-3 3m-2 2-3 3a4.2 4.2 0 0 1-6-6l3-3m1 5 6-6"/></symbol>
+</svg>
+<a class="skip" href="#research"><span class="en">Skip to research</span><span class="zh">跳到研究论文</span></a>
+<header class="frame mast">
+<a href="#top" class="brand"><img src="mark.svg" width="36" height="36" alt="">Xiangting Liu</a>
+<nav>
+<a href="#research"><span class="en">Research</span><span class="zh">研究论文</span></a>
+<a href="#talks"><span class="en">Talks</span><span class="zh">会议报告</span></a>
+<a href="#about"><span class="en">Background</span><span class="zh">个人经历</span></a>
+<a href="?lang=zh" class="lang" hreflang="zh-CN"><span class="en">中文</span><span class="zh">EN</span></a>
+</nav></header>
+<main class="frame">
+<section class="hero" aria-labelledby="name">
+<div class="bio">
+<div class="eyebrow"><span class="en">Department of Industrial Engineering</span><span class="zh">清华大学工业工程系</span></div>
+<h1 id="name"><span class="en">Xiangting Liu <small lang="zh-CN">刘相廷</small></span><span class="zh">刘相廷 <small lang="en">Xiangting Liu</small></span></h1>
+<p class="position"><span class="en">Ph.D. student in Management Science and Engineering<br><b>Tsinghua University</b>, Beijing, China</span><span class="zh">管理科学与工程博士研究生<br><b>清华大学</b>，北京</span></p>
+<p class="lede"><span class="en">I study contextual stochastic optimization. A retailer’s price changes demand, so which past sales should guide today’s order? My research explores how firms can learn from biased data, manage risk and protect private information.</span><span class="zh">我研究上下文随机优化。定价会改变需求，那么今天该订多少货，应该参考哪些历史销售记录？围绕这类问题，我关注企业如何从有偏数据中学习、控制风险，并保护私有经营信息。</span></p>
+<div class="contact"><a href="mailto:liu-xt22@mails.tsinghua.edu.cn"><svg><use href="#mail"/></svg>liu-xt22@mails.tsinghua.edu.cn</a><a href="tel:+8613558422248"><svg><use href="#call"/></svg>+86 135 5842 2248</a></div>
+<div class="cvs">
+<a href="cv/Xiangting_Liu_CV.pdf" class="engcv"><svg><use href="#down"/></svg>English CV</a>
+<a href="cv/Xiangting_Liu_CV_CN.pdf" class="cncv"><svg><use href="#down"/></svg>中文简历</a>
+</div>
+</div>
+<figure class="interactive">
+<figcaption><span class="en">How does price shift demand?</span><span class="zh">价格怎样改变需求分布？</span></figcaption>
+<svg id="plot" viewBox="0 0 460 227" role="img" aria-labelledby="plotdesc"><title id="plotdesc">Illustrative demand distributions at different prices</title>
+<defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#635dcf" stop-opacity=".32"/><stop offset="1" stop-color="#635dcf" stop-opacity=".035"/></linearGradient></defs>
+<g id="grid"></g><g id="family"></g>
+<path id="bodyarea" fill="url(#shade)"></path><path id="tail" fill="#ef976b" opacity=".48"></path>
+<path id="density" fill="none" stroke="#37379f" stroke-width="2.75"></path><g id="point"></g>
+</svg>
+<div class="slider"><label for="price"><span class="en">Price</span><span class="zh">单价</span></label><input id="price" type="range" min="10" max="30" step="1" value="19"><output for="price" id="priceval">$19</output></div>
+<div class="result"><span id="explain"></span><details><summary><span class="en">Model</span><span class="zh">模型</span></summary><p class="en">A toy example, with no sales data. Demand follows a normal distribution with mean 160 − 4p and standard deviation 15. At price p, stocking the 90th percentile covers demand with 90% probability. The orange tail shows stockout risk.</p><p class="zh">这是示意模型。假设需求服从均值为 160 − 4p、标准差为 15 的正态分布，p 为单价。按需求的第 90 百分位数备货，满足需求的概率为 90%。橙色区域表示缺货风险。</p></details></div>
+</figure>
+</section>
+<section id="research" class="major">
+<div class="sectionhead"><h2><span class="en">Research</span><span class="zh">研究论文</span></h2>
+<div class="filters" role="group" aria-label="Filter research / 筛选论文">
+<button data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+<button data-filter="published" aria-pressed="false"><span class="en">Published</span><span class="zh">已发表</span></button>
+<button data-filter="working" aria-pressed="false"><span class="en">Working papers</span><span class="zh">工作论文</span></button>
+</div></div>
+<div id="papers">
+<!-- RESEARCH -->
+<!-- pom -->
+<article class="lineitem paper" id="pom" data-kind="published">
+  <div class="meta"><span class="en">Published</span><span class="zh">已发表</span><span class="year">2026</span></div>
+  <div class="entry">
+    <h3 lang="en"><a href="#pom">Tackling decision dependency in contextual stochastic optimization</a></h3>
+    <p class="authors">Wenxuan Liu<sup>*</sup>, <b>Xiangting Liu</b><sup>*</sup>, Maoqi Liu<sup>*</sup>, Zhi-Hai Zhang, Hanzhang Qin <span class="joint"><span class="en">*Joint first authors</span><span class="zh">*共同第一作者</span></span></p>
+    <p class="venue">Production and Operations Management, OnlineFirst</p>
+    <p class="abstract"><span class="en">When a price changes demand, the observations relevant to a pricing decision change with it. We estimate the gradient of the loss from similar past decisions and contexts. Under sufficient strong convexity, the resulting algorithm converges to a neighborhood of the global optimum.</span><span class="zh">价格会改变需求，也会改变哪些历史记录值得参考。我们利用决策和情境都相近的样本来估计损失函数的梯度，并证明在损失函数具有足够强的凸性时，算法收敛到全局最优解的邻域。</span></p>
+    <div class="actions"><a href="https://wenxuanliu3003.github.io/files/01TacklingDecisionContextual.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Full text (coauthor’s site)</span><span class="zh">全文（合作者主页）</span></a><a href="https://doi.org/10.1177/10591478261470928"><span class="en">Journal</span><span class="zh">期刊原文</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="cite" aria-expanded="false" aria-controls="bib-pom">BibTeX</button><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+    <div hidden class="ref" id="bib-pom"><button class="copyref"><span class="en">Copy</span><span class="zh">复制</span></button><pre>@article{Liu2026pom,
+  author = {Liu, Wenxuan and Liu, Xiangting and Liu, Maoqi and Zhang, Zhi-Hai and Qin, Hanzhang},
+  title = {{Tackling decision dependency in contextual stochastic optimization}},
+  journal = {Production and Operations Management},
+  year = {2026},
+  doi = {10.1177/10591478261470928}
+}</pre></div>
+  </div>
+</article>
+<!-- ccw -->
+<article class="lineitem paper" id="ccw" data-kind="working">
+  <div class="meta"><span class="en">Submitted</span><span class="zh">已投稿</span></div>
+  <div class="entry">
+    <h3 lang="en"><a href="#ccw">Contextual Cluster Weights for Chance-Constrained Optimization under Decision-Dependent Uncertainty</a></h3>
+    <p class="authors"><b>Xiangting Liu</b>, Shengran Wang, Kaile Yan, Zhi-Hai Zhang</p>
+    <p class="venue"><span class="en">Submitted to INFORMS Journal on Computing (IJOC)</span><span class="zh">已投稿 INFORMS Journal on Computing（IJOC）</span></p>
+    <p class="abstract"><span class="en">How can a retailer set a price and order quantity while controlling stockout risk? We use clusters of similar past observations to estimate expected loss and the probability of meeting a constraint. We derive finite-sample guarantees and use logic-based Benders decomposition to rule out multiple infeasible decisions at once.</span><span class="zh">零售商在同时决定价格与订货量时，如何控制缺货风险？我们对相近的历史样本赋予相同权重，估计各方案的期望损失与约束满足概率，给出有限样本下的可行性与遗憾保证，并用基于逻辑的 Benders 分解一次排除多个不可行方案。</span></p>
+    <div class="actions"><a href="papers/ccw.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Preprint PDF</span><span class="zh">预印本 PDF</span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+
+  </div>
+</article>
+<!-- context-dp -->
+<article class="lineitem paper" id="context-dp" data-kind="working">
+  <div class="meta"><span class="en">Working paper</span><span class="zh">工作论文</span></div>
+  <div class="entry">
+    <h3 lang="en"><a href="#context-dp">Context-Private Prescriptive Analytics under Competitive Inference</a></h3>
+    <p class="authors"><b>Xiangting Liu</b>, Zhi-Hai Zhang</p>
+    <p class="venue"><span class="en">Working paper, not yet submitted</span><span class="zh">工作论文，尚未投稿</span></p>
+    <p class="abstract"><span class="en">A fare cut may tell a rival that bookings are weak. We use linear programming to design randomized decisions that limit what competitors can infer from prices. We quantify the operating cost of context differential privacy in pricing and inventory decisions.</span><span class="zh">航空公司降价时，竞争对手可能由此推断其订座量不足。我们用线性规划设计随机化决策机制，限制竞争对手能从价格中推断出的信息，并量化上下文差分隐私（Context-DP）在定价和库存管理中的成本。</span></p>
+    <div class="actions"><a href="papers/context-dp.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Preprint PDF</span><span class="zh">预印本 PDF</span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+
+  </div>
+</article>
+<!-- confounding -->
+<article class="lineitem paper" id="confounding" data-kind="working">
+  <div class="meta"><span class="en">In progress</span><span class="zh">研究中</span></div>
+  <div class="entry">
+    <h3 lang="en"><a href="#confounding">Active Prescriptive Analytics under Hidden Confoundings</a></h3>
+
+    <p class="venue"><span class="en">Work in progress</span><span class="zh">研究中</span></p>
+    <p class="abstract"><span class="en">When managers act on information missing from a dataset, even an accurate estimate of past performance can point to the wrong decision. We study how to use a small budget of trusted experiments to correct biased estimates and decide when to stop collecting data.</span><span class="zh">当管理者做决策时掌握了数据中没有记录的信息，即使能准确估计历史表现，也可能选错方案。我研究如何分配有限的实验预算，利用可信实验校准有偏的历史估计，并判断何时可以停止实验。</span></p>
+    <div class="actions"><a href="mailto:liu-xt22@mails.tsinghua.edu.cn?subject=Request%20for%20draft%20-%20Active%20Prescriptive%20Analytics%20under%20Hidden%20Confoundings"><svg aria-hidden="true"><use href="#mail"/></svg><span class="en">Request a draft</span><span class="zh">邮件索稿</span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+
+  </div>
+</article>
+<!-- brine-diffusion -->
+<article class="lineitem paper" id="brine-diffusion" data-kind="published">
+  <div class="meta"><span class="en">Published</span><span class="zh">已发表</span><span class="year">2025</span></div>
+  <div class="entry">
+    <h3 lang="en"><a href="#brine-diffusion">Forward osmosis system for concentrating lithium-enriched brine: Impact of bi-directional salt diffusion on lithium purity and recovery</a></h3>
+    <p class="authors">Shucheng Mo, Nan Sun, <b>Xiangting Liu</b>, Tao He</p>
+    <p class="venue">Desalination, 609, 118879</p>
+    <p class="abstract"><span class="en">We examine how salt diffusion in both directions affects lithium recovery and purity. I contributed to the mathematical derivations, programming and numerical solution of the transport equations.</span><span class="zh">这项合作研究双向盐扩散如何影响锂的纯度和回收率。我参与了传质方程的数学推导、编程实现与数值求解。</span></p>
+    <div class="actions"><a href="https://doi.org/10.1016/j.desal.2025.118879"><span class="en">Journal</span><span class="zh">期刊原文</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="cite" aria-expanded="false" aria-controls="bib-brine-diffusion">BibTeX</button><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+    <div hidden class="ref" id="bib-brine-diffusion"><button class="copyref"><span class="en">Copy</span><span class="zh">复制</span></button><pre>@article{Mo2025brinediffusion,
+  author = {Mo, Shucheng and Sun, Nan and Liu, Xiangting and He, Tao},
+  title = {{Forward osmosis system for concentrating lithium-enriched brine: Impact of bi-directional salt diffusion on lithium purity and recovery}},
+  journal = {Desalination},
+  year = {2025},
+  volume = {609},
+  pages = {118879},
+  doi = {10.1016/j.desal.2025.118879}
+}</pre></div>
+  </div>
+</article>
+<!-- brine-design -->
+<article class="lineitem paper" id="brine-design" data-kind="published">
+  <div class="meta"><span class="en">Published</span><span class="zh">已发表</span><span class="year">2024</span></div>
+  <div class="entry">
+    <h3 lang="en"><a href="#brine-design">Forward osmosis for concentrating lithium-enriched brine: From membrane performance to system design</a></h3>
+    <p class="authors">Shucheng Mo, Nan Sun, <b>Xiangting Liu</b>, Weimeng Zhu, Tao He</p>
+    <p class="venue">Desalination, 591, 117997</p>
+    <p class="abstract"><span class="en">We connect membrane performance to the design of a multistage concentration system. I contributed to model derivations, programming and numerical optimization.</span><span class="zh">这项合作研究如何根据膜性能设计多级浓缩系统。我参与了模型推导、程序实现与数值优化求解。</span></p>
+    <div class="actions"><a href="https://doi.org/10.1016/j.desal.2024.117997"><span class="en">Journal</span><span class="zh">期刊原文</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="cite" aria-expanded="false" aria-controls="bib-brine-design">BibTeX</button><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+    <div hidden class="ref" id="bib-brine-design"><button class="copyref"><span class="en">Copy</span><span class="zh">复制</span></button><pre>@article{Mo2024brinedesign,
+  author = {Mo, Shucheng and Sun, Nan and Liu, Xiangting and Zhu, Weimeng and He, Tao},
+  title = {{Forward osmosis for concentrating lithium-enriched brine: From membrane performance to system design}},
+  journal = {Desalination},
+  year = {2024},
+  volume = {591},
+  pages = {117997},
+  doi = {10.1016/j.desal.2024.117997}
+}</pre></div>
+  </div>
+</article>
+</div>
+</section>
+<section id="talks" class="major">
+<div class="sectionhead"><h2><span class="en">Conference talks</span><span class="zh">会议报告</span></h2></div>
+<article class="lineitem"><div class="meta"><span class="en">Nov 2026</span><span class="zh">2026 年 11 月</span></div><div>
+<h3><span class="en">Breaking the Reliability Barrier: Gradient-Directed Active Exploration for wSAA under Decision-Dependent Uncertainty</span><span class="zh">突破可靠性壁垒：决策依赖不确定性下 wSAA 的梯度引导主动探索</span></h3>
+<p><span class="en">INFORMS Annual Meeting, San Francisco, USA</span><span class="zh">INFORMS 年会，美国旧金山</span></p></div></article>
+<article class="lineitem"><div class="meta"><span class="en">Jul 2025</span><span class="zh">2025 年 7 月</span></div><div><h3><span class="en">A Non-parametric Estimation and Solution Scheme for Newsvendor Problems under Endogenous Uncertainty with Chance Constraints</span><span class="zh">内生不确定性与机会约束下报童问题的非参数估计与求解方案</span></h3>
+<p><span class="en">INFORMS International Meeting, Singapore</span><span class="zh">INFORMS 国际会议，新加坡</span></p></div></article>
+</section>
+<section id="about" class="major">
+<div class="sectionhead"><h2><span class="en">Background</span><span class="zh">个人经历</span></h2></div>
+<div class="lineitem"><h3 class="meta"><span class="en">Education</span><span class="zh">教育经历</span></h3>
+<div class="education"><p><b><span class="en">Ph.D. student, Management Science and Engineering</span><span class="zh">管理科学与工程博士研究生</span></b><span class="en">Tsinghua University, 2022–present</span><span class="zh">清华大学，2022 年至今</span></p><p><b><span class="en">Bachelor’s degree, Industrial Engineering</span><span class="zh">工业工程学士</span></b><span class="en">Tsinghua University, 2018–2022</span><span class="zh">清华大学，2018 至 2022 年</span></p></div></div>
+<div class="lineitem"><h3 class="meta"><span class="en">Applied research</span><span class="zh">应用研究</span></h3>
+<p class="copytext"><span class="en">I build simulation tools for manufacturing capacity planning. In aircraft production, my models compare staffing and equipment constraints across lines. In wheel manufacturing, I used AnyLogic to study how batch sizes, buffers and changeovers affect lead time.</span><span class="zh">我用仿真模型研究制造系统的产能与瓶颈。在航空制造项目中，我用 Python 和 SimPy 比较不同人力和设备约束下的产能方案。在轮毂产线项目中，我用 AnyLogic 评估批量、缓存和换产安排对生产前置期的影响。</span></p></div>
+</section>
+</main>
+<footer class="frame"><a href="mailto:liu-xt22@mails.tsinghua.edu.cn">liu-xt22@mails.tsinghua.edu.cn</a><a href="#top"><span class="en">Back to top ↑</span><span class="zh">返回顶部 ↑</span></a></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>
