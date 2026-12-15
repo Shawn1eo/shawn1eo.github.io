@@ -13,10 +13,10 @@
 <link rel="canonical" href="https://shawn1eo.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://shawn1eo.github.io/?lang=zh">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <link rel="stylesheet" href="lab.css">
 <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 <script src="models.js" defer></script>
 <script src="lab.js" defer></script>
 <noscript><style>.filters,.lang,.interactive,.copy,.copyref{display:none!important}</style></noscript>
@@ -122,11 +122,16 @@
 </div></div>
 <div id="papers">
 <!-- RESEARCH -->
+<section class="paper-group" aria-labelledby="main-research-heading">
+  <header class="group-head">
+    <h3 id="main-research-heading"><span class="en">Main research</span><span class="zh">主要工作</span></h3>
+    <p><span class="en">Optimization and operations management</span><span class="zh">运筹优化与运营管理</span></p>
+  </header>
 <!-- pom -->
 <article class="lineitem paper" id="pom" data-kind="published">
   <div class="meta"><span class="en">Published</span><span class="zh">已发表</span><span class="year">2026</span></div>
   <div class="entry">
-    <h3 lang="en"><a href="#pom">Tackling decision dependency in contextual stochastic optimization</a></h3>
+    <h4 lang="en"><a href="#pom">Tackling decision dependency in contextual stochastic optimization</a></h4>
     <p class="authors">Wenxuan Liu<sup>*</sup>, <b>Xiangting Liu</b><sup>*</sup>, Maoqi Liu<sup>*</sup>, Zhi-Hai Zhang, Hanzhang Qin <span class="joint"><span class="en">*Joint first authors</span><span class="zh">*共同第一作者</span></span></p>
     <p class="venue">Production and Operations Management, OnlineFirst</p>
     <p class="abstract"><span class="en">When a price changes demand, the observations relevant to a pricing decision change with it. We estimate the gradient of the loss from similar past decisions and contexts. Under sufficient strong convexity, the resulting algorithm converges to a neighborhood of the global optimum.</span><span class="zh">价格会改变需求，也会改变哪些历史记录值得参考。我们利用决策和情境都相近的样本来估计损失函数的梯度，并证明在损失函数具有足够强的凸性时，算法收敛到全局最优解的邻域。</span></p>
@@ -144,7 +149,7 @@
 <article class="lineitem paper" id="ccw" data-kind="working">
   <div class="meta"><span class="en">Submitted</span><span class="zh">已投稿</span></div>
   <div class="entry">
-    <h3 lang="en"><a href="#ccw">Contextual Cluster Weights for Chance-Constrained Optimization under Decision-Dependent Uncertainty</a></h3>
+    <h4 lang="en"><a href="#ccw">Contextual Cluster Weights for Chance-Constrained Optimization under Decision-Dependent Uncertainty</a></h4>
     <p class="authors"><b>Xiangting Liu</b>, Shengran Wang, Kaile Yan, Zhi-Hai Zhang</p>
     <p class="venue"><span class="en">Submitted to INFORMS Journal on Computing (IJOC)</span><span class="zh">已投稿 INFORMS Journal on Computing（IJOC）</span></p>
     <p class="abstract"><span class="en">How can a retailer set a price and order quantity while controlling stockout risk? We use clusters of similar past observations to estimate expected loss and the probability of meeting a constraint. We derive finite-sample guarantees and use logic-based Benders decomposition to rule out multiple infeasible decisions at once.</span><span class="zh">零售商在同时决定价格与订货量时，如何控制缺货风险？我们对相近的历史样本赋予相同权重，估计各方案的期望损失与约束满足概率，给出有限样本下的可行性与遗憾保证，并用基于逻辑的 Benders 分解一次排除多个不可行方案。</span></p>
@@ -156,7 +161,7 @@
 <article class="lineitem paper" id="context-dp" data-kind="working">
   <div class="meta"><span class="en">Not yet submitted</span><span class="zh">未投稿</span></div>
   <div class="entry">
-    <h3 lang="en"><a href="#context-dp">Context-Private Prescriptive Analytics under Competitive Inference</a></h3>
+    <h4 lang="en"><a href="#context-dp">Context-Private Prescriptive Analytics under Competitive Inference</a></h4>
     <p class="authors"><b>Xiangting Liu</b>, Zhi-Hai Zhang</p>
     <p class="venue"><span class="en">Working paper (preprint available)</span><span class="zh">工作论文，预印本可下载</span></p>
     <p class="abstract"><span class="en">A fare cut may tell a rival that bookings are weak. We use linear programming to design randomized decisions that limit what competitors can infer from prices. We quantify the operating cost of context differential privacy in pricing and inventory decisions.</span><span class="zh">航空公司降价时，竞争对手可能由此推断其订座量不足。我们用线性规划设计随机化决策机制，限制竞争对手能从价格中推断出的信息，并量化上下文差分隐私（Context-DP）在定价和库存管理中的成本。</span></p>
@@ -168,7 +173,7 @@
 <article class="lineitem paper" id="confounding" data-kind="working">
   <div class="meta"><span class="en">Not yet submitted</span><span class="zh">未投稿</span></div>
   <div class="entry">
-    <h3 lang="en"><a href="#confounding">Active Prescriptive Analytics under Hidden Confoundings</a></h3>
+    <h4 lang="en"><a href="#confounding">Active Prescriptive Analytics under Hidden Confoundings</a></h4>
 
     <p class="venue"><span class="en">Research in progress (no public draft yet)</span><span class="zh">研究进行中，暂无公开稿件</span></p>
     <p class="abstract"><span class="en">When managers act on information missing from a dataset, even an accurate estimate of past performance can point to the wrong decision. We study how to use a small budget of trusted experiments to correct biased estimates and decide when to stop collecting data.</span><span class="zh">当管理者做决策时掌握了数据中没有记录的信息，即使能准确估计历史表现，也可能选错方案。我研究如何分配有限的实验预算，利用可信实验校准有偏的历史估计，并判断何时可以停止实验。</span></p>
@@ -176,11 +181,17 @@
 
   </div>
 </article>
+</section>
+<section class="paper-group" aria-labelledby="other-research-heading">
+  <header class="group-head">
+    <h3 id="other-research-heading"><span class="en">Other research</span><span class="zh">次要工作</span></h3>
+    <p><span class="en">Chemical engineering collaborations</span><span class="zh">化工合作研究</span></p>
+  </header>
 <!-- brine-diffusion -->
 <article class="lineitem paper" id="brine-diffusion" data-kind="published">
   <div class="meta"><span class="en">Published</span><span class="zh">已发表</span><span class="year">2025</span></div>
   <div class="entry">
-    <h3 lang="en"><a href="#brine-diffusion">Forward osmosis system for concentrating lithium-enriched brine: Impact of bi-directional salt diffusion on lithium purity and recovery</a></h3>
+    <h4 lang="en"><a href="#brine-diffusion">Forward osmosis system for concentrating lithium-enriched brine: Impact of bi-directional salt diffusion on lithium purity and recovery</a></h4>
     <p class="authors">Shucheng Mo, Nan Sun, <b>Xiangting Liu</b>, Tao He</p>
     <p class="venue">Desalination, 609, 118879</p>
     <p class="abstract"><span class="en">We examine how salt diffusion in both directions affects lithium recovery and purity. I contributed to the mathematical derivations, programming and numerical solution of the transport equations.</span><span class="zh">这项合作研究双向盐扩散如何影响锂的纯度和回收率。我参与了传质方程的数学推导、编程实现与数值求解。</span></p>
@@ -200,7 +211,7 @@
 <article class="lineitem paper" id="brine-design" data-kind="published">
   <div class="meta"><span class="en">Published</span><span class="zh">已发表</span><span class="year">2024</span></div>
   <div class="entry">
-    <h3 lang="en"><a href="#brine-design">Forward osmosis for concentrating lithium-enriched brine: From membrane performance to system design</a></h3>
+    <h4 lang="en"><a href="#brine-design">Forward osmosis for concentrating lithium-enriched brine: From membrane performance to system design</a></h4>
     <p class="authors">Shucheng Mo, Nan Sun, <b>Xiangting Liu</b>, Weimeng Zhu, Tao He</p>
     <p class="venue">Desalination, 591, 117997</p>
     <p class="abstract"><span class="en">We connect membrane performance to the design of a multistage concentration system. I contributed to model derivations, programming and numerical optimization.</span><span class="zh">这项合作研究如何根据膜性能设计多级浓缩系统。我参与了模型推导、程序实现与数值优化求解。</span></p>
@@ -216,6 +227,7 @@
 }</pre></div>
   </div>
 </article>
+</section>
 </div>
 </section>
 <section id="talks" class="major">

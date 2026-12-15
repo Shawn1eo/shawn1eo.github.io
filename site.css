@@ -3,7 +3,7 @@
 html{scroll-padding-top:20px}
 body{background:var(--paper);color:var(--navy);font:16px/1.6 var(--sans);margin:0;-webkit-font-smoothing:antialiased}
 html[lang="en"] .zh,html[lang="zh-CN"] .en,[hidden]{display:none!important}
-h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,h4,p,figure{margin:0}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover,button:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 button{color:inherit;font:inherit;border:0;background:none;padding:0;cursor:pointer}
@@ -47,8 +47,15 @@ h2{font:normal 42px/1.1 var(--serif);letter-spacing:-1.5px}
 .paper .meta{display:flex;flex-direction:column;gap:7px}
 .paper[data-kind=working] .meta{color:#925133}
 .year{font-size:15px;letter-spacing:.15px;color:var(--muted);font-weight:450}
-h3{font:normal 24px/1.33 var(--serif);letter-spacing:-.48px;text-wrap:pretty}
-.paper h3{font-size:clamp(22px,2.15vw,28px);letter-spacing:-.6px}
+h3,h4{font:normal 24px/1.33 var(--serif);letter-spacing:-.48px;text-wrap:pretty}
+.group-head{display:flex;align-items:center;gap:16px;padding:28px 0 0;break-after:avoid}
+.group-head h3{font:650 20px/1.35 var(--sans);letter-spacing:0;white-space:nowrap}
+.group-head p{font-size:14px;color:var(--muted);line-height:1.4}
+.group-head:after{content:"";height:1px;flex:1;background:var(--rule)}
+.paper-group+.paper-group{margin-top:12px}
+.paper-group .paper:not(:has(~ .paper:not([hidden]))){border-bottom:0}
+.paper h4{font-size:clamp(22px,2.15vw,28px);letter-spacing:-.6px}
+.paper-group+.paper-group h4{font-size:clamp(21px,1.85vw,24px)}
 .authors,.venue,#talks p,.education p,.copytext{font-size:15.5px;color:var(--muted);line-height:1.62}
 .authors{margin-top:8px}
 .authors b{color:var(--navy)}
@@ -109,7 +116,11 @@ h1 small{font-size:.43em;margin-left:3px}.hero{padding:38px 0 46px;gap:43px}
 .filters{margin-top:15px;gap:19px;font-size:14px}
 .filters button[aria-pressed=true]:after{bottom:-15px}
 .filters i{margin-left:4px;font-size:11px}
-h2,html[lang=zh-CN] h2{font-size:32px}.paper h3,h3{font-size:22px;line-height:1.28;letter-spacing:-.35px}
+h2,html[lang=zh-CN] h2{font-size:32px}.paper h4,h3{font-size:22px;line-height:1.28;letter-spacing:-.35px}
+.group-head{gap:4px 12px;padding-top:23px;flex-wrap:wrap}
+.group-head h3{font-size:18px}.group-head p{font-size:13px}
+html[lang=en] .group-head p{flex-basis:100%;order:1}
+.paper-group+.paper-group h4{font-size:20px}
 .actions{gap:6px 16px;margin-top:11px}.actions a,.actions button{min-height:34px}
 .authors,.venue,#talks p,.education p,.copytext{font-size:14.5px}
 
@@ -118,4 +129,4 @@ h2,html[lang=zh-CN] h2{font-size:32px}.paper h3,h3{font-size:22px;line-height:1.
 footer{font-size:13px;margin-top:28px}
 }
 @media(max-width:368px){nav{gap:9px;font-size:12px}.lang{padding-left:7px}.filters{gap:14px;font-size:13px}.filters i{display:none}.eyebrow{font-size:9px}.cvs a{font-size:13px;padding:8px 10px}.contact a{font-size:13px}footer{font-size:11px}}
-@media print{.mast,.interactive,.filters,.copy,.cite,#notice,footer,.ref,.cvs{display:none!important}.hero{display:block;padding:0 0 25px}.frame{width:100%}.lineitem{break-inside:avoid;padding:14px 0}.sectionhead{break-after:avoid}body{background:white}.paper h3{font-size:19px}.abstract,.lede{font-size:14px}}
+@media print{.mast,.interactive,.filters,.copy,.cite,#notice,footer,.ref,.cvs{display:none!important}.hero{display:block;padding:0 0 25px}.frame{width:100%}.lineitem{break-inside:avoid;padding:14px 0}.sectionhead{break-after:avoid}body{background:white}.paper-group .paper h4{font-size:19px}.abstract,.lede{font-size:14px}}

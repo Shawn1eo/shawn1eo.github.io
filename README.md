@@ -17,7 +17,7 @@ My academic homepage and working papers. The site runs on GitHub Pages and uses 
 | 双向盐扩散 | [brine-diffusion](https://shawn1eo.github.io/#brine-diffusion) |
 | 正渗透系统设计 | [brine-design](https://shawn1eo.github.io/#brine-design) |
 
-- 新增论文时，复制同类论文的整个 `<article>…</article>`，给它一个独立的 `id`，同时修改标题链接和 BibTeX 区域的目标名称。分类使用 `data-kind="working"` 或 `data-kind="published"`，数量会自动更新。
+- 新增论文时，先在 `index.html` 找到“主要工作”或“次要工作”，在对应的 `paper-group` 内复制同类论文的整个 `<article>…</article>`，给它一个独立的 `id`，同时修改标题链接和 BibTeX 区域的目标名称。发表状态使用 `data-kind="working"` 或 `data-kind="published"`，筛选时会自动统计数量并隐藏没有匹配论文的组。
 - 更换下载文件时，在 [cv](./cv/) 或 [papers](./papers/) 中上传同名 PDF，原来发出去的链接可以继续使用。论文发表后可补上 DOI、正式作者顺序、卷期和引用信息。
 - 此仓库及提交历史公开。上传前检查文件内容、批注和元数据。未获公开授权的文章请使用出版社页面链接。
 

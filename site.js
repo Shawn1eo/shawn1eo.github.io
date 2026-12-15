@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const zh=document.documentElement.lang==='zh-CN';
 const t=(en,cn)=>zh?cn:en;
 const papers=$$('.paper');
+const paperGroups=$$('.paper-group');
 if(zh)document.title='刘相廷 Xiangting Liu — 清华大学工业工程系';
 function syncLanguage(){
   const u=new URL(location.href);
@@ -14,6 +15,7 @@ syncLanguage();
 function filter(kind){
   for(const button of $$('.filters button'))button.setAttribute('aria-pressed',button.dataset.filter===kind?'true':'false');
   for(const paper of papers)paper.hidden=kind!=='all' && paper.dataset.kind!==kind;
+  for(const group of paperGroups)group.hidden=!group.querySelector('.paper:not([hidden])');
 }
 for(const b of $$('.filters button')){
   const kind=b.dataset.filter;
