@@ -13,9 +13,12 @@
 <link rel="canonical" href="https://shawn1eo.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://shawn1eo.github.io/?lang=zh">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="lab.css">
 <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'</script>
-<script src="site.js" defer></script>
+<script src="site.js?v=2" defer></script>
+<script src="models.js" defer></script>
+<script src="lab.js" defer></script>
 <noscript><style>.filters,.lang,.interactive,.copy,.copyref{display:none!important}</style></noscript>
 </head>
 <body id="top">
@@ -49,17 +52,66 @@
 <a href="cv/Xiangting_Liu_CV_CN.pdf" class="cncv"><svg><use href="#down"/></svg>中文简历</a>
 </div>
 </div>
-<figure class="interactive">
-<figcaption><span class="en">How does price shift demand?</span><span class="zh">价格怎样改变需求分布？</span></figcaption>
-<svg id="plot" viewBox="0 0 460 227" role="img" aria-labelledby="plotdesc"><title id="plotdesc">Illustrative demand distributions at different prices</title>
-<defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#635dcf" stop-opacity=".32"/><stop offset="1" stop-color="#635dcf" stop-opacity=".035"/></linearGradient></defs>
-<g id="grid"></g><g id="family"></g>
-<path id="bodyarea" fill="url(#shade)"></path><path id="tail" fill="#ef976b" opacity=".48"></path>
-<path id="density" fill="none" stroke="#37379f" stroke-width="2.75"></path><g id="point"></g>
-</svg>
-<div class="slider"><label for="price"><span class="en">Price</span><span class="zh">单价</span></label><input id="price" type="range" min="10" max="30" step="1" value="19"><output for="price" id="priceval">$19</output></div>
-<div class="result"><span id="explain"></span><details><summary><span class="en">Model</span><span class="zh">模型</span></summary><p class="en">A toy example, with no sales data. Demand follows a normal distribution with mean 160 − 4p and standard deviation 15. At price p, stocking the 90th percentile covers demand with 90% probability. The orange tail shows stockout risk.</p><p class="zh">这是示意模型。假设需求服从均值为 160 − 4p、标准差为 15 的正态分布，p 为单价。按需求的第 90 百分位数备货，满足需求的概率为 90%。橙色区域表示缺货风险。</p></details></div>
+<div id="labHome">
+<figure class="interactive" id="demo" aria-label="Interactive research examples / 研究方法演示">
+  <div class="lab-head">
+    <div class="lab-tabs" role="group" aria-label="Experiment / 选择实验">
+      <button type="button" data-lab="pom" aria-pressed="true">POM <span class="en">Gradients</span><span class="zh">梯度下降</span></button>
+      <button type="button" data-lab="ccw" aria-pressed="false">CCW <span class="en">Clusters</span><span class="zh">局部估计</span></button>
+    </div>
+    <button type="button" id="expandLab" aria-haspopup="dialog"><span class="en">Explore</span><span class="zh">放大与公式</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 3h6v6M9 17H3v-6M17 3l-6 6M3 17l6-6"/></svg></button>
+  </div>
+  <div class="lab-key" id="legend"></div>
+  <canvas id="decisionPlot" tabindex="0" role="application" aria-label="Interactive plot" aria-describedby="labHelp"></canvas>
+  <div class="lab-readout" id="metrics" aria-live="off"></div>
+  <div class="lab-controls">
+    <div class="lab-row"><label id="paramText" for="param"></label><input type="range" id="param"><output id="paramVal" for="param"></output></div>
+    <div class="lab-row"><button type="button" id="go"></button><label for="frame" id="frameText"></label><input type="range" id="frame" min="0" step="1"><output id="frameVal" for="frame"></output></div>
+  </div>
+  <div class="lab-lower"><span id="labHelp"></span><button type="button" id="restart"><span aria-hidden="true">↺</span> <span class="en">Reset</span><span class="zh">重置</span></button></div>
+  <div id="labInfo" class="screenreader" aria-live="polite"></div>
 </figure>
+</div>
+<dialog id="labDialog" aria-labelledby="labTitle">
+  <div class="dialog-head"><div><div class="lab-strap"><span class="en">Interactive example · synthetic data</span><span class="zh">研究方法演示 · 合成数据</span></div><h2 id="labTitle"></h2></div><button id="shut" aria-label="Close / 关闭">×</button></div>
+  <div class="lab-grid">
+    <div><div id="labMount"></div><div id="options"></div></div>
+    <div class="explanations">
+      <section id="pomGuide">
+        <h3><span class="en">What changes along the way?</span><span class="zh">两条路径的损失如何变化？</span></h3>
+        <div id="convergence"></div>
+        <p class="smallnote" id="gapNote"></p>
+        <div class="probe" id="probe"></div>
+        <p><span class="en">The arrows point downhill. At each step, kNN averages loss gradients over nearby historical prices. The true gradient also accounts for how a new price shifts the demand distribution.</span><span class="zh">箭头表示负梯度方向。每走一步，近邻法都会重新选择价格相近的历史样本，对损失梯度取平均。真实梯度还计入调价引起的需求分布变化。</span></p>
+        <p><span class="en">Set β to zero and switch to the population limit. Both paths coincide. Raise β to isolate the effect of decision dependence, then switch back to kNN to see sampling error.</span><span class="zh">将 β 调到 0，再切换到总体极限，两条轨迹会重合。增大 β 观察决策依赖的影响，再切回近邻估计，观察有限样本带来的差异。</span></p>
+        <details><summary><span class="en">Model and gradients</span><span class="zh">模型与梯度公式</span></summary>
+          <p><span class="en">For a fixed market context, choose price p ∈ [20, 140] and quantity q ∈ [60, 140]. Demand D and the smoothed, regularized loss ℓ are</span><span class="zh">固定市场情境，选择价格 p ∈ [20, 140] 与订货量 q ∈ [60, 140]。模拟需求 D 和平滑后的正则化损失 ℓ 为</span></p>
+          <div class="eq">D = 100 − β(p − 60) + ε,　 ε ∼ U[−20, 20]<br>ℓ = −(p − 20)q + p S(q − D)<br>　 + (p − 60)² + 0.8(q − 100)²</div>
+          <p><span class="en">S(u) is zero for u ≤ 0, u²/8 for 0 &lt; u &lt; 4, and u − 2 otherwise. Write A = E[S(q − D)] and B = E[S′(q − D)] at price p.</span><span class="zh">当 u ≤ 0 时 S(u) = 0，当 0 &lt; u &lt; 4 时 S(u) = u²/8，其余情形 S(u) = u − 2。给定价格 p，记 A = E[S(q − D)]，B = E[S′(q − D)]。</span></p>
+          <div class="eq">Ḡ = (−q + A + 2(p − 60),<br>　　　 20 − p + pB + 1.6(q − 100))<br>∇F = Ḡ + (βpB, 0),　 F = E[ℓ]</div>
+          <p><span class="en">Ḡ is the population limit of the contextual gradient. In the sample version, replace A and B by averages over the 96 nearest prices among 2,048 simulated observations. Historical prices are uniform on [20, 140]. Each path projects x − 0.105g onto the decision box. Arrows show negative gradients with normalized length.</span><span class="zh">Ḡ 是上下文梯度的总体极限。有限样本模式用 2,048 条模拟记录中价格最近的 96 条计算 A 和 B 的样本均值。历史价格在 [20, 140] 上均匀分布。两种方法都将 x − 0.105g 投影到决策范围内。图中箭头为归一化的负梯度。</span></p>
+        </details>
+        <a class="source-link" href="https://wenxuanliu3003.github.io/files/01TacklingDecisionContextual.pdf#page=5" target="_blank" rel="noopener"><span class="en">POM paper · Eq. 10, Algorithm 1, Example 9 ↗</span><span class="zh">POM 原文 · 式 (10)、算法 1 与例 9 ↗</span></a>
+      </section>
+      <section id="ccwGuide" hidden>
+        <h3><span class="en">Does the decision meet the service target?</span><span class="zh">订货方案能达到服务目标吗？</span></h3>
+        <div class="verdict" id="decision"></div>
+        <div class="probe" id="errorParts"></div>
+        <p><span class="en">Move the query on the left plot. Only neighbors inside the circle receive weight. Change q to see which demands can be filled. The neighbors stay fixed because inventory does not affect demand here.</span><span class="zh">在左图移动查询点，只有圆内的近邻获得权重。调整 q 查看哪些需求能得到满足。在这个例子里，库存不影响需求，因此近邻集合不随 q 改变。</span></p>
+        <p><span class="en">As N grows, more neighbors usually fit inside a smaller radius. The blue curve averages out demand noise analytically. The orange curve follows one sample and can jump up. Neither curve is a confidence bound.</span><span class="zh">增加 N，通常能在更小的半径内找到更多近邻。蓝线用解析公式计算需求噪声下的均方根误差，橙线是一次抽样的绝对误差，可能暂时上升。两条曲线都不是置信界。</span></p>
+        <details><summary><span class="en">Weights, service probability and error</span><span class="zh">权重、达标概率与误差公式</span></summary>
+          <p><span class="en">Historical price p ∼ U[10, 30] and context x ∼ U[0, 1] are independent. Set a = (p − 10)/20. The two coordinates (a, x) use the same distance scale.</span><span class="zh">历史价格 p 和情境 x 分别从 [10, 30] 和 [0, 1] 独立均匀抽取。用 a = (p − 10)/20 归一化价格，按 (a, x) 的欧氏距离寻找近邻。</span></p>
+          <div class="eq">μ = 60 − 40a + 40x,　 D = μ + ε<br>ε ∼ U[−20, 20],　 k = ⌈√(N ln N)⌉<br>g = P(D ≤ q) = clip((q − μ + 20)/40, 0, 1)</div>
+          <p><span class="en">Include all ties at the kth distance. Each of the m neighbors has weight 1/m. The fraction with Dᵢ ≤ q estimates g. For the fixed design, let gᵢ be the service probability at neighbor i.</span><span class="zh">保留第 k 近距离处的全部并列点。簇内 m 个样本各占 1/m，用 Dᵢ ≤ q 的占比估计 g。固定样本的位置，记各近邻的真实达标概率为 gᵢ。</span></p>
+          <div class="eq">Bias = Σ gᵢ / m − g<br>Var = Σ gᵢ(1 − gᵢ) / m²<br>RMSE = √(Bias² + Var)</div>
+          <p><span class="en">Demand shocks are independent. A common sample prefix is used for all N. The 90% threshold is a raw diagnostic and does not include the paper’s safety margin.</span><span class="zh">需求扰动独立。每个 N 都取同一组样本的前 N 条。这里直接与 90% 比较，未加入论文的可靠性裕度，不能据此保证可行性。</span></p>
+        </details>
+        <a class="source-link" href="papers/ccw.pdf#page=4" target="_blank" rel="noopener"><span class="en">CCW preprint · Cluster rules and Theorem 1 ↗</span><span class="zh">CCW 预印本 · 近邻规则与定理 1 ↗</span></a>
+      </section>
+      <p class="disclaimer"><span class="en">This illustration uses synthetic data and a simplified model with its own parameters.</span><span class="zh">本演示采用简化的合成模型，参数和数值结果均为示例。</span></p>
+    </div>
+  </div>
+</dialog>
 </section>
 <section id="research" class="major">
 <div class="sectionhead"><h2><span class="en">Research</span><span class="zh">研究论文</span></h2>
@@ -78,7 +130,7 @@
     <p class="authors">Wenxuan Liu<sup>*</sup>, <b>Xiangting Liu</b><sup>*</sup>, Maoqi Liu<sup>*</sup>, Zhi-Hai Zhang, Hanzhang Qin <span class="joint"><span class="en">*Joint first authors</span><span class="zh">*共同第一作者</span></span></p>
     <p class="venue">Production and Operations Management, OnlineFirst</p>
     <p class="abstract"><span class="en">When a price changes demand, the observations relevant to a pricing decision change with it. We estimate the gradient of the loss from similar past decisions and contexts. Under sufficient strong convexity, the resulting algorithm converges to a neighborhood of the global optimum.</span><span class="zh">价格会改变需求，也会改变哪些历史记录值得参考。我们利用决策和情境都相近的样本来估计损失函数的梯度，并证明在损失函数具有足够强的凸性时，算法收敛到全局最优解的邻域。</span></p>
-    <div class="actions"><a href="https://wenxuanliu3003.github.io/files/01TacklingDecisionContextual.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Full text (coauthor’s site)</span><span class="zh">全文（合作者主页）</span></a><a href="https://doi.org/10.1177/10591478261470928"><span class="en">Journal</span><span class="zh">期刊原文</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="cite" aria-expanded="false" aria-controls="bib-pom">BibTeX</button><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+    <div class="actions"><a href="https://wenxuanliu3003.github.io/files/01TacklingDecisionContextual.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Full text (coauthor’s site)</span><span class="zh">全文（合作者主页）</span></a><a href="https://doi.org/10.1177/10591478261470928"><span class="en">Journal</span><span class="zh">期刊原文</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><button class="cite" aria-expanded="false" aria-controls="bib-pom">BibTeX</button><a href="#demo" data-show-lab="pom"><span class="en">Interactive demo</span><span class="zh">交互演示</span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
     <div hidden class="ref" id="bib-pom"><button class="copyref"><span class="en">Copy</span><span class="zh">复制</span></button><pre>@article{Liu2026pom,
   author = {Liu, Wenxuan and Liu, Xiangting and Liu, Maoqi and Zhang, Zhi-Hai and Qin, Hanzhang},
   title = {{Tackling decision dependency in contextual stochastic optimization}},
@@ -96,7 +148,7 @@
     <p class="authors"><b>Xiangting Liu</b>, Shengran Wang, Kaile Yan, Zhi-Hai Zhang</p>
     <p class="venue"><span class="en">Submitted to INFORMS Journal on Computing (IJOC)</span><span class="zh">已投稿 INFORMS Journal on Computing（IJOC）</span></p>
     <p class="abstract"><span class="en">How can a retailer set a price and order quantity while controlling stockout risk? We use clusters of similar past observations to estimate expected loss and the probability of meeting a constraint. We derive finite-sample guarantees and use logic-based Benders decomposition to rule out multiple infeasible decisions at once.</span><span class="zh">零售商在同时决定价格与订货量时，如何控制缺货风险？我们对相近的历史样本赋予相同权重，估计各方案的期望损失与约束满足概率，给出有限样本下的可行性与遗憾保证，并用基于逻辑的 Benders 分解一次排除多个不可行方案。</span></p>
-    <div class="actions"><a href="papers/ccw.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Preprint PDF</span><span class="zh">预印本 PDF</span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
+    <div class="actions"><a href="papers/ccw.pdf"><svg aria-hidden="true"><use href="#pdf"/></svg><span class="en">Preprint PDF</span><span class="zh">预印本 PDF</span></a><a href="#demo" data-show-lab="ccw"><span class="en">Interactive demo</span><span class="zh">交互演示</span></a><button class="copy"><svg aria-hidden="true"><use href="#link"/></svg><span class="en">Copy link</span><span class="zh">复制链接</span></button></div>
 
   </div>
 </article>
