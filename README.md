@@ -27,5 +27,5 @@ My academic homepage and working papers. The site runs on GitHub Pages and uses 
 
 两幅图都在浏览器内使用固定种子的合成数据计算。参数为演示所选，具体公式可在“放大与公式”中展开。数学模型在 [models.js](./models.js)，绘图与交互在 [lab.js](./lab.js)，样式在 [lab.css](./lab.css)。
 
-- [POM 梯度下降](https://shawn1eo.github.io/?lang=zh&demo=pom#demo) 以论文例 9 为基础。点击价格与订货量平面可设定共同起点。实线为期望损失的真实梯度下降，虚线使用近邻估计的上下文梯度。放大后切换到总体极限并把价格敏感度调成零，可以检验两条轨迹是否重合。
+- [上下文梯度（Contextual Gradient）](https://shawn1eo.github.io/?lang=zh&demo=pom#demo) 以论文例 9 为基础。点击价格与订货量平面可设定共同起点。实线为期望损失的真实梯度下降，虚线使用近邻估计的上下文梯度。放大后切换到总体极限并把价格敏感度调成零，可以检验两条轨迹是否重合。
 - [CCW 局部估计](https://shawn1eo.github.io/?lang=zh&demo=ccw#demo) 在归一化的价格与情境平面上选择近邻。点击左图可移动查询点，点击右图可切换样本量。数值来自同一批样本的不同长度前缀。条件均方根误差按固定的样本位置和独立需求扰动解析计算。
