@@ -24,6 +24,7 @@ nav{gap:32px;font-weight:500;font-size:15px}
 h1{font:normal clamp(52px,5.35vw,77px)/1.13 var(--serif);letter-spacing:-.057em;margin:14px 0 14px}
 h1 small{font:normal .39em/1.15 "STSong","SimSun",serif;letter-spacing:.08em;color:#545882;vertical-align:middle;margin-left:8px;white-space:nowrap}
 .position{font-size:17px;line-height:1.55}
+.advisor a{color:var(--blue);font-weight:500;white-space:nowrap}
 .lede{font:normal 18px/1.64 var(--sans);color:#394359;margin:19px 0 20px;max-width:580px}
 .contact,.cvs,.actions{flex-wrap:wrap}
 .contact{gap:8px 21px}
